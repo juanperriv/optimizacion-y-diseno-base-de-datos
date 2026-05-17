@@ -1,0 +1,55 @@
+Table customers {
+  customer_id uuid [pk, not null]
+  customer_unique_id uuid [unique, not null]
+  zip_code_prefix integer(8) [not null]
+}
+
+
+Table sellers {
+  seller_id uuid [pk, not null]
+  seller_unique_id uuid [unique, not null]
+  zip_code_prefix integer(8) [not null]
+}
+
+
+Table orders {
+  order_id uuid [pk, not null]
+  customer_id uuid [not null]
+  order_status varchar(255) 
+  order_purchase_timestamp timestamp 
+  order_approved_at timestamp 
+  order_delivered_carrier_date timestamp 
+  order_delivered_customer_date timestamp 
+  order_estimated_delivery_date timestamp
+
+  indexes {
+    order_status [name: "idx_order_status"]
+  }
+}
+
+Ref realiza : orders.customer_id > customers.customer_id
+
+Table order_items {
+  order_id uuid [not null]
+  order_item_id integer(8) [not null]
+  product_id uuid [not null]
+  seller_id uuid
+  shipping_limit_date timestamp 
+  price decimal(10, 2) 
+  freight_value decimal(10, 2)
+
+  indexes {
+    (order_id, product_id) [name: "idx_order_product"]
+  }
+}
+
+Ref contiene : order_items.order_id > orders.order_id
+Ref vendido : order_items.seller_id > sellers.seller_id
+
+Table orders_payments {
+  order_id uuid [not null]
+  payment_sequential integer(8) [not null]
+  payment_type varchar(255) 
+  payment_installments integer(8) 
+  payment_value decimal(10, 2) 
+}

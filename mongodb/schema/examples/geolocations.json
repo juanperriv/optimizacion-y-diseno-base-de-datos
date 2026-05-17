@@ -1,0 +1,10 @@
+{
+  "_id": "66f1c8a9d7a34f1b8f9a2001",
+  "zip_code_prefix": 13055,
+  "city": "Campinas",
+  "state": "SP",
+  "location": {
+    "type": "Point",
+    "coordinates": [-47.0626, -22.9099]
+  }
+}

@@ -1,0 +1,85 @@
+erDiagram
+
+    CUSTOMERS {
+        uuid customer_id PK
+        uuid customer_unique_id UK
+        integer zip_code_prefix
+    }
+
+    SELLERS {
+        uuid seller_id PK
+        uuid seller_unique_id UK
+        integer zip_code_prefix
+    }
+
+    ORDERS {
+        uuid order_id PK
+        uuid customer_id FK
+        varchar order_status
+        timestamp order_purchase_timestamp
+        timestamp order_approved_at
+        timestamp order_delivered_carrier_date
+        timestamp order_delivered_customer_date
+        timestamp order_estimated_delivery_date
+    }
+
+    ORDER_ITEMS {
+        uuid order_id FK
+        integer order_item_id
+        uuid product_id FK
+        uuid seller_id FK
+        timestamp shipping_limit_date
+        decimal price
+        decimal freight_value
+    }
+
+    ORDERS_PAYMENTS {
+        uuid order_id FK
+        integer payment_sequential
+        varchar payment_type
+        integer payment_installments
+        decimal payment_value
+    }
+
+    PRODUCTS {
+        uuid product_id PK
+        varchar product_category_name
+        integer product_name_length
+        integer product_description_length
+        integer product_photos_qty
+        decimal product_weight_g
+        decimal product_length_cm
+        decimal product_height_cm
+        decimal product_width_cm
+    }
+
+    REVIEWS {
+        uuid review_id PK
+        uuid order_id FK
+        integer review_score
+        varchar review_comment_title
+        text review_comment_message
+        timestamp review_creation_date
+        timestamp review_answer_timestamp
+    }
+
+    GEOLOCATIONS {
+        integer zip_code_prefix
+        decimal latitude
+        decimal longitude
+        varchar city
+        varchar state
+    }
+
+    GEOLOCATIONS ||--o{ CUSTOMERS : "ubica"
+    GEOLOCATIONS ||--o{ SELLERS : "situa"
+
+    CUSTOMERS ||--o{ ORDERS : "realiza"
+
+    ORDERS ||--o{ ORDER_ITEMS : "contiene"
+    SELLERS ||--o{ ORDER_ITEMS : "vendido"
+    PRODUCTS ||--o{ ORDER_ITEMS : "compone"
+
+    ORDERS ||--o{ ORDERS_PAYMENTS : "realiza_pago"
+
+    ORDERS ||--o{ REVIEWS : "evalua"

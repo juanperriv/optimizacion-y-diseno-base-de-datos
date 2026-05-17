@@ -1,0 +1,46 @@
+      erDiagram
+      CUSTOMERS {
+      uuid customer_id PK
+      uuid customer_unique_id UK
+      int zip_code_prefix
+      }
+
+      SELLERS {
+      uuid seller_id PK
+      uuid seller_unique_id UK
+      int zip_code_prefix
+      }
+
+      ORDERS {
+      uuid order_id PK
+      uuid customer_id FK
+      varchar order_status
+      timestamp order_purchase_timestamp
+      timestamp order_approved_at
+      timestamp order_delivered_carrier_date
+      timestamp order_delivered_customer_date
+      timestamp order_estimated_delivery_date
+      }
+
+      ORDER_ITEMS {
+      uuid order_id FK
+      int order_item_id
+      uuid product_id
+      uuid seller_id FK
+      timestamp shipping_limit_date
+      decimal price
+      decimal freight_value
+      }
+
+      ORDERS_PAYMENTS {
+      uuid order_id FK
+      int payment_sequential
+      varchar payment_type
+      int payment_installments
+      decimal payment_value
+      }
+
+      CUSTOMERS ||--o{ ORDERS : realiza
+      ORDERS ||--o{ ORDER_ITEMS : contiene
+      SELLERS ||--o{ ORDER_ITEMS : vendido
+      ORDERS ||--o{ ORDERS_PAYMENTS : paga

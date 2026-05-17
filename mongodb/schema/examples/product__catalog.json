@@ -1,0 +1,15 @@
+{
+  "_id": "9d12b0f3-0b4f-4d82-b97e-cf5b7f001001",
+  "category": {
+    "name_pt": "beleza_saude",
+    "name_en": "health_beauty"
+  },
+  "weight_g": 350,
+  "length_cm": 22.5,
+  "height_cm": 10.0,
+  "width_cm": 15.5,
+  "photos_qty": 4,
+  "name_length": 58,
+  "description_length": 812,
+  "etl_updated_at": "2025-05-20T02:15:00Z"
+}

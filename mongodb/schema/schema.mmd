@@ -1,0 +1,89 @@
+
+erDiagram
+
+    REVIEWS {
+        ObjectId _id PK
+        String review_id
+        String order_id
+        Int32 review_score
+        String review_comment_title
+        String review_comment_message
+        Date review_creation_date
+        Date review_answer_timestamp
+    }
+
+    GEOLOCATION {
+        ObjectId _id PK
+        Int32 zip_code_prefix
+        String city
+        String state
+        Object location
+        String location_type
+        Array coordinates
+    }
+
+    PRODUCTS_CATALOG {
+        String _id PK
+        Object category
+        String category_name_pt
+        String category_name_en
+        Int32 weight_g
+        Double length_cm
+        Double height_cm
+        Double width_cm
+        Int32 photos_qty
+        Int32 name_length
+        Int32 description_length
+        Date etl_updated_at
+    }
+
+    ORDERS_SUMMARY {
+        String _id PK
+        String status
+        Date purchase_date
+        Object customer
+        String customer_id
+        String customer_state
+        String customer_city
+        Array items
+        Double payment_total
+        String payment_type_main
+        Int32 review_score
+        Date etl_updated_at
+    }
+
+    ORDER_ITEMS {
+        String product_id
+        String seller_id
+        Double price
+        Double freight_value
+    }
+
+    CUSTOMER_EMBEDDED {
+        String customer_id
+        String state
+        String city
+    }
+
+    CATEGORY_EMBEDDED {
+        String name_pt
+        String name_en
+    }
+
+    GEOJSON_POINT {
+        String type
+        Array coordinates
+    }
+
+    %% Relaciones lógicas / documentos embebidos
+
+    ORDERS_SUMMARY ||--|| CUSTOMER_EMBEDDED : embeds
+    ORDERS_SUMMARY ||--o{ ORDER_ITEMS : contains
+    PRODUCTS_CATALOG ||--|| CATEGORY_EMBEDDED : embeds
+    GEOLOCATION ||--|| GEOJSON_POINT : embeds
+
+    %% Relaciones lógicas entre colecciones
+
+    ORDERS_SUMMARY ||..o| REVIEWS : correlates_by_order_id
+    ORDERS_SUMMARY }o..|| PRODUCTS_CATALOG : references_product_id
+

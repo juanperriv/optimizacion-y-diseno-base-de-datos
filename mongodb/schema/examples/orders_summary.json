@@ -1,0 +1,52 @@
+[
+    {
+        "_id": "8f2a5f72-6f93-4d76-8f91-b1e4f11aa201",
+        "status": "delivered",
+        "purchase_date": "2018-08-10T14:25:00Z",
+        "customer": {
+            "customer_id": "5bc9a2d1-7b88-49e4-9b8f-93b8e1f11001",
+            "state": "SP",
+            "city": "Sao Paulo"
+        },
+        "items": [
+            {
+                "product_id": "9d12b0f3-0b4f-4d82-b97e-cf5b7f001001",
+                "seller_id": "2fd81c1d-cc44-4b61-b6cf-77231aa21001",
+                "price": 199.90,
+                "freight_value": 24.50
+            },
+            {
+                "product_id": "44f98c7a-2b73-45ea-a901-11ffac001002",
+                "seller_id": "5ec8b7f1-d221-4a6b-90cf-55a9ee881002",
+                "price": 89.90,
+                "freight_value": 15.00
+            }
+        ],
+        "payment_total": 329.30,
+        "payment_type_main": "credit_card",
+        "review_score": 5,
+        "etl_updated_at": "2025-05-20T03:00:00Z"
+    },
+    {
+        "_id": "4bc98f22-c6f4-4fd7-b9f1-71fa12001003",
+        "status": "shipped",
+        "purchase_date": "2018-11-03T18:40:00Z",
+        "customer": {
+            "customer_id": "d11fa2d7-a9c1-4380-a7bb-71ee34001004",
+            "state": "RJ",
+            "city": "Rio de Janeiro"
+        },
+        "items": [
+            {
+                "product_id": "fa77bc10-8f44-4902-91ad-cc8911001005",
+                "seller_id": "11afc7e2-2f88-4ab1-b77f-ef8899001006",
+                "price": 59.90,
+                "freight_value": 18.90
+            }
+        ],
+        "payment_total": 78.80,
+        "payment_type_main": "boleto",
+        "review_score": null,
+        "etl_updated_at": "2025-05-20T03:05:00Z"
+    }
+]
